@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --background: #09090b;
+  --foreground: #f4f4f5;
+
+  --card: rgba(24, 24, 27, 0.86);
+  --card-strong: #121216;
+  --card-soft: #18181d;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  --muted: #b4b4be;
+  --muted-soft: #8d8d98;
+
+  --income: #34d399;
+  --income-soft: rgba(16, 185, 129, 0.14);
+  --expense: #f87171;
+  --expense-soft: rgba(239, 68, 68, 0.14);
+
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.28);
+  --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 26%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.07), transparent 22%),
+    linear-gradient(180deg, #09090b 0%, #0c0c10 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.22);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: var(--card);
+  color: var(--foreground);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-card {
+  background: var(--card-strong);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-soft {
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-muted-soft {
+  color: var(--muted-soft);
+}
+
+.kpi-value {
+  letter-spacing: -0.03em;
+}
+
+.calendar-cell {
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.calendar-cell:hover {
+  transform: translateY(-1px);
+}
+
+.fade-up {
+  animation: fadeUp 280ms ease;
+}
+
+.toast-in {
+  animation: toastIn 220ms ease;
+}
+
+.modal-pop {
+  animation: modalPop 220ms ease;
+}
+
+.sheet-up {
+  animation: sheetUp 240ms ease;
+}
+
+.pressable {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.985);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
